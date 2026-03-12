@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREE AI Visuals Training — Gigee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #7c3aed;
+    --accent-light: #a855f7;
+    --accent-glow: rgba(124, 58, 237, 0.35);
+    --accent-bg: rgba(124, 58, 237, 0.08);
+    --bg: #fafafa;
+    --bg2: #f3f0ff;
+    --bg3: #ffffff;
+    --text: #0f0a1e;
+    --text2: #3d3558;
+    --text3: #6b7280;
+    --border: rgba(124, 58, 237, 0.15);
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── UTILITIES ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  .container--wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .accent { color: var(--accent); }
+  .accent-light { color: var(--accent-light); }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    padding: 18px 44px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 28px var(--accent-glow), 0 4px 16px rgba(124,58,237,0.25);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 48px var(--accent-glow), 0 8px 28px rgba(124,58,237,0.35);
+    background: var(--accent-light);
+  }
+  .btn--lg { font-size: 1.35rem; padding: 22px 56px; }
+
+  /* ── SCROLL ANIMATION ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    background: var(--accent-bg);
+  }
+
+  /* ════════════════════════
+     STICKY TOP BAR
+  ════════════════════════ */
+  #top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--text);
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .live-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid var(--accent-light);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-light);
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #a855f7;
+    border-radius: 50%;
+    animation: pulse 1.6s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(168,85,247,0.5); }
+    50% { opacity: 0.8; transform: scale(1.15); box-shadow: 0 0 0 5px rgba(168,85,247,0); }
+  }
+  .top-bar-date {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+  }
+  .top-bar-urgency {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fde68a;
+    letter-spacing: 0.04em;
+    text-align: right;
+  }
+
+  /* ════════════════════════
+     HERO
+  ════════════════════════ */
+  #hero {
+    background: linear-gradient(160deg, #f5f0ff 0%, #fafafa 50%, #f0ebff 100%);
+    padding: 72px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: -80px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow { text-align: center; }
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    line-height: 1.0;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .hero-subheadline {
+    font-size: clamp(1rem, 2.2vw, 1.18rem);
+    color: var(--text2);
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 36px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .vsl-wrap {
+    max-width: 780px;
+    margin: 0 auto 28px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 48px rgba(124,58,237,0.18), 0 2px 16px rgba(0,0,0,0.1);
+    border: 2px solid var(--border);
+  }
+
+  .event-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin: 28px 0 20px;
+    font-size: 0.92rem;
+    color: var(--text2);
+    font-weight: 500;
+  }
+  .event-row span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .event-row .icon { font-size: 1.05rem; }
+
+  /* Countdown */
+  .countdown-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto 32px;
+    flex-wrap: wrap;
+  }
+  .countdown-unit {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    min-width: 76px;
+    padding: 14px 10px 10px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+  }
+  .countdown-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+  .countdown-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .hero-cta-wrap { text-align: center; margin-bottom: 16px; }
+  .scarcity-line {
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #b45309;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 8px 20px;
+    display: inline-block;
+    margin-bottom: 32px;
+  }
+
+  /* Social proof bar */
+  .social-proof-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .avatar-stack {
+    display: flex;
+  }
+  .avatar-stack img, .avatar-stack .av {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2.5px solid #fff;
+    margin-left: -10px;
+    object-fit: cover;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .avatar-stack .av:first-child { margin-left: 0; }
+  .stars { color: #f59e0b; font-size: 1rem; letter-spacing: 1px; }
+  .proof-text { font-size: 0.84rem; color: var(--text2); font-weight: 500; }
+  .proof-text strong { color: var(--text); }
+
+  /* ════════════════════════
+     AGENDA
+  ════════════════════════ */
+  #agenda {
+    padding: 88px 0;
+    background: #fff;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .section-sub {
+    font-size: 1.02rem;
+    color: var(--text2);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .agenda-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .agenda-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .agenda-item:hover {
+    box-shadow: 0 8px 32px var(--accent-glow);
+    transform: translateX(4px);
+  }
+  .agenda-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 44px;
+    text-align: center;
+    opacity: 0.85;
+  }
+  .agenda-content {}
+  .agenda-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 7px;
+  }
+  .agenda-desc {
+    font-size: 0.92rem;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+
+  /* ════════════════════════
+     HOST
+  ════════════════════════ */
+  #host {
+    padding: 88px 0;
+    background: linear-gradient(160deg, #f5f0ff 0%, #fafafa 100%);
+  }
+  .host-inner {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .host-photo-wrap {
+    position: relative;
+  }
+  .host-photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    z-index: 0;
+    opacity: 0.2;
+  }
+  .host-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+    position: relative;
+    z-index: 1;
+    border: 3px solid var(--accent);
+    box-shadow: 0 12px 48px var(--accent-glow);
+  }
+  .host-initials {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    border: 3px solid var(--accent-light);
+  }
+  .host-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    letter-spacing: 0.04em;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .host-tagline {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .host-bio {
+    font-size: 0.96rem;
+    color: var(--text2);
+    line-height: 1.75;
+    margin-bottom: 32px;
+  }
+  .host-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .stat-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 24px;
+    text-align: center;
+    min-width: 110px;
+    box-shadow: var(--card-shadow);
+    flex: 1;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .stat-box:hover {
+    box-shadow: 0 8px 32px var(--accent-glow);
+    transform: translateY(-3px);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  /* ════════════════════════
+     TESTIMONIALS
+  ════════════════════════ */
+  #testimonials {
+    padding: 88px 0;
+    background: #fff;
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .testi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .testi-card:hover {
+    box-shadow: 0 12px 48px var(--accent-glow);
+    transform: translateY(-4px);
+  }
+  .video-thumb {
+    position: relative;
+    background: linear-gradient(135deg, #1e1340, #3b1e7a);
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .video-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(124,58,237,0.3) 0%, transparent 70%);
+  }
+  .play-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .video-thumb:hover .play-btn {
+    transform: scale(1.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .play-btn::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent var(--accent);
+    margin-left: 3px;
+  }
+  .testi-body { padding: 22px 24px; }
+  .result-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .testi-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 10px; }
+  .testi-quote {
+    font-size: 0.9rem;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .testi-quote strong { color: var(--accent); font-weight: 700; }
+  .testi-name {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .testi-role {
+    font-size: 0.76rem;
+    color: var(--text3);
+  }
+
+  /* ════════════════════════
+     REGISTRATION FORM
+  ════════════════════════ */
+  #register {
+    padding: 88px 0;
+    background: linear-gradient(160deg, #f5f0ff 0%, #fafafa 100%);
+  }
+  .form-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 52px;
+    max-width: 560px;
+    margin: 0 auto;
+    box-shadow: 0 16px 64px var(--accent-glow), 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .form-group {
+    margin-bottom: 18px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 7px;
+    letter-spacing: 0.03em;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.96rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+  }
+  .form-group input::placeholder { color: var(--text3); }
+  .form-submit { text-align: center; margin-top: 10px; }
+  .form-submit .btn {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 20px;
+    letter-spacing: 0.14em;
+  }
+  .privacy-note {
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--text3);
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+  .privacy-note span { font-size: 0.85rem; }
+
+  /* ════════════════════════
+     FINAL CTA
+  ════════════════════════ */
+  #final-cta {
+    padding: 80px 0;
+    background: var(--text);
+    text-align: center;
+  }
+  .final-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .final-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  /* ════════════════════════
+     FOOTER
+  ════════════════════════ */
+  footer {
+    background: #0a0614;
+    padding: 40px 24px;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+  footer .tagline {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  footer a { color: rgba(168,85,247,0.7); text-decoration: none; }
+
+  /* ════════════════════════
+     RESPONSIVE
+  ════════════════════════ */
+  @media (max-width: 768px) {
+    .host-inner {
+      grid-template-columns: 1fr;
+    }
+    .host-photo-wrap {
+      max-width: 240px;
+      margin: 0 auto;
+    }
+    .testi-grid {
+      grid-template-columns: 1fr;
+    }
+    .form-card {
+      padding: 32px 24px;
+    }
+    #top-bar {
+      flex-direction: column;
+      text-align: center;
+      gap: 6px;
+    }
+    .top-bar-urgency { text-align: center; }
+    .agenda-item {
+      padding: 20px 22px;
+    }
+  }
+  @media (max-width: 480px) {
+    .hero-headline { font-size: 2.4rem; }
+    .countdown-unit { min-width: 62px; padding: 10px 8px 8px; }
+    .countdown-num { font-size: 1.9rem; }
+    .btn { font-size: 1rem; padding: 16px 32px; }
+    .host-stats { gap: 12px; }
+    .stat-box { min-width: 90px; padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════
+     SECTION 1: STICKY TOP BAR
+════════════════════════ -->
+<div id="top-bar">
+  <div class="top-bar-left">
+    <div class="live-pill">
+      <div class="pulse-dot"></div>
+      LIVE TRAINING
+    </div>
+    <span class="top-bar-date">📅 <span id="event-date-bar"></span> &nbsp;·&nbsp; 8:00 PM ET</span>
+  </div>
+  <div class="top-bar-urgency">⚡ Only 47 Spots Remaining — Page Closes When Full</div>
+</div>
+
+<!-- ════════════════════════
+     SECTION 2: HERO
+════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-eyebrow">
+      <span class="section-label">Free Live Training</span>
+    </div>
+
+    <h1 class="hero-headline">
+      Create <span class="accent">Scroll-Stopping</span><br>
+      AI Visuals That <span class="accent">Actually Convert</span><br>
+      — Even With <span class="accent-light">Zero Experience</span>
+    </h1>
+
+    <p class="hero-subheadline">
+      Built for beginners, freelancers, and side-hustlers who want to launch high-income AI creative skills — without expensive tools, a design degree, or months of trial and error.
+    </p>
+
+    <!-- VSL EMBED -->
+    <div class="vsl-wrap">
+      <div style="position: relative; padding-bottom: 47.708333333333336%; height: 0;">
+        <iframe src="https://www.loom.com/embed/a20cd75315df4a3fb8c4db8257f4b832"
+          frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+        </iframe>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:20px;">
+      <a href="#register" class="btn">GET MY FREE ACCESS →</a>
+    </div>
+
+    <!-- EVENT ROW -->
+    <div class="event-row">
+      <span><span class="icon">📅</span> <span id="event-date-hero"></span></span>
+      <span><span class="icon">🕗</span> 8:00 PM ET / 5:00 PM PT</span>
+      <span><span class="icon">🌐</span> 100% Online — Live via Zoom</span>
+      <span><span class="icon">🎁</span> Free to Attend</span>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-wrap">
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-days">00</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-hours">00</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-mins">00</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-secs">00</span>
+        <span class="countdown-label">Seconds</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-wrap">
+      <a href="#register" class="btn btn--lg">JOIN THE TRAINING — IT'S FREE →</a>
+    </div>
+    <div style="text-align:center;margin-bottom:28px;">
+      <span class="scarcity-line">⚠️ Only 47 seats. No replay. Register now or miss this cohort.</span>
+    </div>
+
+    <!-- SOCIAL PROOF BAR -->
+    <div class="social-proof-bar">
+      <div class="avatar-stack">
+        <div class="av">K</div>
+        <div class="av">M</div>
+        <div class="av">A</div>
+        <div class="av">T</div>
+        <div class="av">J</div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="proof-text"><strong>500+ creators</strong> already building AI visuals that land clients</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════
+     SECTION 3: AGENDA
+════════════════════════ -->
+<section id="agenda">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">What You'll Learn</span>
+      <h2 class="section-title">Your Roadmap From <span class="accent">Zero to Ad-Ready</span><br>In a Single Session</h2>
+      <p class="section-sub">Every minute of this training is engineered to give you a working skill you can monetize — not just theory.</p>
+    </div>
+
+    <div class="agenda-grid">
+      <div class="agenda-item fade-in">
+        <div class="agenda-num">01</div>
+        <div class="agenda-content">
+          <div class="agenda-title">The AI Visual Stack That Pros Don't Share</div>
+          <div class="agenda-desc">Discover the exact free-and-low-cost tools behind production-grade AI visuals — the same stack used by creators charging $500–$2,000 per project. You'll leave knowing precisely what to install and why.</div>
+        </div>
+      </div>
+      <div class="agenda-item fade-in">
+        <div class="agenda-num">02</div>
+        <div class="agenda-content">
+          <div class="agenda-title">Prompt Engineering That Actually Produces Results</div>
+          <div class="agenda-desc">Learn the 5-part prompt formula that turns vague ideas into scroll-stopping visuals on the first try. We'll build a live prompt together in real time so you can replicate it the same night.</div>
+        </div>
+      </div>
+      <div class="agenda-item fade-in">
+        <div class="agenda-num">03</div>
+        <div class="agenda-content">
+          <div class="agenda-title">Build a Complete Ad Campaign in 60 Minutes</div>
+          <div class="agenda-desc">Follow a step-by-step live workflow to go from blank canvas to a full set of ad-ready visuals — headlines, thumbnails, and variations — in under an hour using Gigee's AI Campaigns Lab method.</div>
+        </div>
+      </div>
+      <div class="agenda-item fade-in">
+        <div class="agenda-num">04</div>
+        <div class="agenda-content">
+          <div class="agenda-title">How to Land Your First Paying AI Visual Client</div>
+          <div class="agenda-desc">Get the exact outreach script and portfolio structure that Gigee's students use to close their first client within 7–14 days of completing the training — no followers or website required.</div>
+        </div>
+      </div>
+      <div class="agenda-item fade-in">
+        <div class="agenda-num">05</div>
+        <div class="agenda-content">
+          <div class="agenda-title">Scale to $0.40/Day Passive Revenue With AI</div>
+          <div class="agenda-desc">Understand the repeatable system for turning one-off projects into subscription retainers and digital products that earn while you sleep — and how to access the inner circle community to fast-track your growth.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════
+     SECTION 4: HOST
+════════════════════════ -->
+<section id="host">
+  <div class="container">
+    <div class="host-inner fade-in">
+      <div class="host-photo-wrap">
+        <img
+          src="https://instagram.fpnq2-2.fna.fbcdn.net/v/t51.82787-19/627632846_17873521851529899_5487213247690827896_n.jpg?efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fpnq2-2.fna.fbcdn.net&_nc_cat=103&_nc_oc=Q6cZ2QFNbwB3sS5KHuU0IoyVcbsVdJpeJBXThL_3DZ7uYRFsJzhYAVY8-O5NMnIj6IMVWkI&_nc_ohc=e4oEwl9cLzQQ7kNvwEZwHRK&_nc_gid=PS7r2u23pf7mWTZdyhFhwg&edm=APoiHPcBAAAA&ccb=7-5&oh=00_AfyrY7MhK2Wzqq-0GiVVrA-fX5AvOW3F34Xwd8Avy1-aEQ&oe=69B85626&_nc_sid=22de04"
+          alt="Gigee"
+          class="host-photo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="host-initials" style="display:none;">G</div>
+      </div>
+
+      <div class="host-info">
+        <span class="section-label">Your Host</span>
+        <div class="host-name">Gigee</div>
+        <div class="host-tagline">🧬 AI Visual Creator & Prompt Engineer<br>Helping You Build Production-Grade AI Visuals</div>
+        <p class="host-bio">
+          Not long ago, Gigee was exactly where you are — staring at AI tools with no idea where to start, watching others build entire creative businesses online and wondering if it was even possible without a design background. Then something clicked.
+          <br><br>
+          After months of testing every AI visual workflow imaginable, Gigee cracked the code on turning raw prompts into high-converting, ad-ready visuals that clients actually pay for — and built a thriving community of creators doing the same.
+          <br><br>
+          Today, Gigee teaches complete beginners how to produce professional-grade AI visuals in a single day, land their first paying client within two weeks, and join an inner circle of creators scaling with AI for less than $0.40 a day. If you can follow a recipe, you can do this.
+        </p>
+        <div class="host-stats">
+          <div class="stat-box fade-in">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Students Coached</span>
+          </div>
+          <div class="stat-box fade-in">
+            <span class="stat-num">4.9★</span>
+            <span class="stat-label">Rated Program</span>
+          </div>
+          <div class="stat-box fade-in">
+            <span class="stat-num">$0.40</span>
+            <span class="stat-label">Per Day to Join</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════
+     SECTION 5: TESTIMONIALS
+════════════════════════ -->
+<section id="testimonials">
+  <div class="container--wide">
+    <div class="section-header">
+      <span class="section-label">Success Stories</span>
+      <h2 class="section-title">Real Creators. <span class="accent">Real Results.</span></h2>
+      <p class="section-sub">These aren't outliers — they're students who showed up, applied the system, and changed their creative income trajectory.</p>
+    </div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card fade-in">
+        <div class="video-thumb">
+          <div class="play-btn"></div>
+        </div>
+        <div class="testi-body">
+          <div class="result-badge">First Client in 9 Days</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">
+            "I had zero design background — literally nothing. After Gigee's training I built my first AI visual portfolio and <strong>landed a $600 client on day 9.</strong> The prompt formula alone is worth 10x the price."
+          </p>
+          <div class="testi-name">Kofi A.</div>
+          <div class="testi-role">Freelance AI Creator — Lagos, Nigeria</div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="video-thumb">
+          <div class="play-btn"></div>
+        </div>
+        <div class="testi-body">
+          <div class="result-badge">$0 → $1,400/mo in 6 Weeks</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">
+            "I was skeptical — but the workflow is so clear even I could follow it. <strong>I went from $0 to $1,400/month in AI visual retainers</strong> within 6 weeks of finishing the training. The community keeps me accountable."
+          </p>
+          <div class="testi-name">Maya T.</div>
+          <div class="testi-role">Side-Hustler turned AI Studio Owner</div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="video-thumb">
+          <div class="play-btn"></div>
+        </div>
+        <div class="testi-body">
+          <div class="result-badge">3 Clients in First Month</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">
+            "The Ad Campaigns Lab section changed everything. I now produce <strong>a full ad set in under 60 minutes</strong> and have 3 ongoing clients. I wish I found Gigee's training a year ago."
+          </p>
+          <div class="testi-name">Aisha R.</div>
+          <div class="testi-role">Digital Marketer & AI Visual Specialist</div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="video-thumb">
+          <div class="play-btn"></div>
+        </div>
+        <div class="testi-body">
+          <div class="result-badge">Quit Day Job in 90 Days</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">
+            "I thought AI visuals were only for 'tech people.' Gigee proved me completely wrong. <strong>In 90 days I replaced my day-job income</strong> with AI creative work — using exactly the system taught in this training."
+          </p>
+          <div class="testi-name">James O.</div>
+          <div class="testi-role">Former Admin Clerk — Now Full-Time AI Creator</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════
+     SECTION 6: REGISTRATION FORM
+════════════════════════ -->
+<section id="register">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Secure Your Spot</span>
+      <h2 class="section-title">Grab Your <span class="accent">Free Seat</span><br>Before They're Gone</h2>
+      <p class="section-sub">Fill out the form below and you'll receive instant confirmation + a calendar reminder straight to your inbox.</p>
+    </div>
+
+    <div class="form-card fade-in">
+      <div class="form-group">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" placeholder="Your first name" autocomplete="given-name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number <span style="color:var(--text3);font-weight:400;">(optional — for SMS reminders)</span></label>
+        <input type="tel" id="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+      </div>
+      <div class="form-submit">
+        <a href="#register" class="btn">GET MY FREE ACCESS →</a>
+      </div>
+      <p class="privacy-note">
+        <span>🔒</span> Your information is 100% secure. We never share or sell your data. By registering you agree to receive event reminders from Gigee. Unsubscribe anytime.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════
+     SECTION 7: FINAL CTA
+════════════════════════ -->
+<section id="final-cta">
+  <div class="container">
+    <h2 class="final-title">
+      This Is Your Moment To<br>
+      <span class="accent-light">Master AI Visuals</span> — For Free
+    </h2>
+    <p class="final-sub">
+      Every week you wait, other creators are learning this skill, landing clients, and building the creative income you want. The training is live, the seats are limited, and there is no replay.
+    </p>
+    <a href="#register" class="btn btn--lg">JOIN THE TRAINING — IT'S FREE →</a>
+    <div style="margin-top:20px;">
+      <span class="scarcity-line" style="background:rgba(253,243,199,0.1);border-color:rgba(252,211,77,0.3);color:#fde68a;">
+        ⚠️ Only 47 seats. No replay. Register now or miss this cohort.
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════
+     SECTION 8: FOOTER
+════════════════════════ -->
+<footer>
+  <p class="tagline">Empowering the next generation of AI creators — one visual at a time.</p>
+  <p>Gigee © <span id="footer-year"></span> &nbsp;·&nbsp; <a href="#register">Privacy Policy</a> &nbsp;·&nbsp; <a href="#register">Terms</a></p>
+  <p style="margin-top:10px;max-width:640px;margin-left:auto;margin-right:auto;font-size:0.74rem;">
+    Results Disclaimer: Individual results vary and are not guaranteed. The testimonials and income figures shown are examples of what some students have achieved, not a promise or guarantee of similar outcomes. Earnings depend on effort, experience, market conditions, and other factors.
+  </p>
+</footer>
+
+<script>
+  // ── COUNTDOWN TIMER ──
+  function getTargetDate() {
+    const now = new Date();
+    const target = new Date(now);
+    target.setDate(target.getDate() + 7);
+    target.setHours(20, 0, 0, 0); // 8PM local
+    return target;
+  }
+
+  function formatEventDate(d) {
+    return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  }
+
+  const targetDate = getTargetDate();
+  const dateStr = formatEventDate(targetDate);
+
+  const dateBarEl = document.getElementById('event-date-bar');
+  const dateHeroEl = document.getElementById('event-date-hero');
+  if (dateBarEl) dateBarEl.textContent = dateStr;
+  if (dateHeroEl) dateHeroEl.textContent = dateStr;
+
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      return;
+    }
+
+    const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cd-days').textContent  = pad(days);
+    document.getElementById('cd-hours').textContent = pad(hours);
+    document.getElementById('cd-mins').textContent  = pad(minutes);
+    document.getElementById('cd-secs').textContent  = pad(seconds);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── SCROLL FADE-IN ──
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (entry.target.dataset.delay || 0));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  fadeEls.forEach((el, i) => {
+    el.dataset.delay = i;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
